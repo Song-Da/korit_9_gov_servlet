@@ -7,7 +7,9 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
-public class FirstServlet extends HttpServlet { // extends 는 HttpServlet 에 있는 걸 FirstServlet 에서 쓰려고 혹은 구조를 카피하기 위해서 상속을 한 것. (추상 클래스는 생성 불가라서 extends 해서 구현해야 사용 가능)
+public class FirstServlet extends HttpServlet {
+    // extends 는 HttpServlet 에 있는 걸 FirstServlet 에서 쓰려고 혹은 구조를 카피하기 위해서 상속을 한 것.
+    // (추상 클래스는 생성 불가라서 extends 해서 구현해야 사용 가능) HttpServlet
     // 여기서 빨간 줄이 뜨지 않는 이유는 뭘까?
     // 상속을 했지만 추상 클래스긴 한데 추상 메서드가 하나도 없기 때문에 즉, 강제로 구현해야 할 게 없기 때문에 에러가 뜨지 않음.
     // 그럼 이대로 써도 된다는 뜻. 클래스는 무조건 쓰려면 생성을 해야 하는데 생성은 보통 메인에서 했다. 그런데 여기에 메인이 없다.
@@ -19,7 +21,6 @@ public class FirstServlet extends HttpServlet { // extends 는 HttpServlet 에 �
     } // 요청이 들어와야 이 객체가 생성이 된다. 다시 엔터를 누르면 생성자 호출이 더는 안 되는 게 하나의 객체만 만들어진 것.
     // 객체 생성은 단 한 번. 요청은 계속 들어옴
     // 요청이 일어났을 때 최초의 객체가 생성되고 이후로는 하나 더 생기지 않음.
-
 
     @Override
     public void init(ServletConfig config) throws ServletException {
@@ -43,8 +44,6 @@ public class FirstServlet extends HttpServlet { // extends 는 HttpServlet 에 �
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         System.out.println("요청 들어옴");
-
-
     }
 }
 /**
